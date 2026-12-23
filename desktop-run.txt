@@ -1,0 +1,60 @@
+PASS Hinglish prefix
+PASS Hindi compound verb
+PASS mixed search
+PASS Hindi up
+PASS Hindi next tab
+PASS Romanized next tab
+PASS custom shortcut
+PASS custom vocabulary
+PASS literal isolation
+PASS background rejection
+PASS wake and act
+PASS one-shot wake
+PASS interrupt without wake
+PASS delayed echo detected
+PASS synthetic echo reduced
+PASS sequence
+PASS literal text
+PASS exact id
+PASS natural language
+PASS find phrase
+PASS no dictation rewrite
+PASS ambiguous control
+PASS missing id
+PASS line breaks
+PASS mixed click
+PASS unknown verb
+PASS step limit
+PASS length
+10000 parses in 97 ms
+PASS compact voice bar
+PASS Hindi scroll
+PASS Hinglish navigation
+PASS encoded search
+PASS spoken search
+PASS live literal dictation
+PASS alternative wording review
+PASS risk review
+PASS form construction
+PASS OCR Glide report 2026 147 ms
+Streaming select all => select all (final frame 112 ms)
+Streaming copy => copy (final frame 68 ms)
+Streaming scroll down => scroll down (final frame 53 ms)
+Streaming new tab => new tab (final frame 88 ms)
+Streaming stop => stop (final frame 41 ms)
+Streaming open notepad => open notepad (final frame 45 ms)
+Streaming type hello world => type hello world (final frame 28 ms)
+Free dictation sample: select all
+PASS point and speak hit test
+PASS scan and match
+PASS cancel before dispatch
+PASS stale title
+PASS invoke button once
+PASS literal Unicode input
+PASS selection shortcut
+20 verified replacements p50 43.6 ms p95 49.4 ms
+PASS repeated replacements
+Window OCR: Report 19 Fixture action
+PASS window OCR
+PASS audio to verified selection 95 ms
+32 main assertions passed, 0 failed suites

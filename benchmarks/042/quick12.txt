@@ -1,0 +1,28 @@
+PASS Sarvam multipart configuration
+PASS code-mixed response
+PASS Whisper response
+PASS invalid response rejection
+PASS adapt to long speech
+PASS decline clipped tab
+PASS decline one-word fragments
+PASS recover Hindi GitHub
+PASS Hinglish app command
+PASS code-mixed tab navigation
+PASS code-mixed scroll
+PASS preserve mixed dictation
+PASS reject negated request
+Loaded base.bin ctx 256 language auto in 701 ms
+MATCH | भाई यूट्यूब खोलो | भाई यूट्यूब खोलो | open youtube | 3753 ms
+MATCH | नीचे स्क्रॉल करो | नीचे स्क्रॉल करो | scroll down | 240 ms
+MATCH | नया टैब खोलो | नया टैब खोलो | new tab | 166 ms
+MATCH | अगला टैब | अगला टैब | next tab | 147 ms
+MATCH | Open Notepad | open notepad | open notepad | 155 ms
+MATCH | Select all | select all | select all | 140 ms
+MATCH | ऊपर स्क्रॉल करो | ऊपर स्क्रॉल करो | scroll up | 186 ms
+MATCH | गिट हब खोलो | गिट हब खोलो | open github | 148 ms
+MATCH | गूगल खोलो | गूगल खोलो | open google | 146 ms
+MATCH | Zoom out | zoom out | zoom out | 124 ms
+MATCH | पिछला टैब | पिछला टैब | previous tab | 105 ms
+MATCH | Open calculator | open calculator | open calculator | 129 ms
+Summary Quick + Base: 12/12, median 147 ms max 3753 ms
+PASS minimum intent matches

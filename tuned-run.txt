@@ -1,0 +1,79 @@
+PASS full Hindi GitHub command recovered
+PASS partial command rejected
+PASS ambiguous tab rejected
+PASS known command preserved
+PASS Hinglish prefix
+PASS Hindi compound verb
+PASS mixed search
+PASS Hindi up
+PASS Hindi next tab
+PASS Romanized next tab
+PASS custom shortcut
+PASS custom vocabulary
+PASS literal isolation
+PASS background rejection
+PASS wake and act
+PASS one-shot wake
+PASS interrupt without wake
+PASS delayed echo detected
+PASS synthetic echo reduced
+Paced select all => select all after 402 ms
+Paced गूगल खोलो => गूगल खोलो after 345 ms
+Paced scroll down => scroll down after 378 ms
+Paced नीचे स्क्रॉल करो => नीचे स्क्रॉल करो after 464 ms
+Paced open notepad => open notepad after 437 ms
+Paced रुको => रुको after 365 ms
+Paced matches 6/6
+Paced median 390 ms, max 464 ms
+PASS paced voice route
+PASS Silero loaded
+Noise energy remaining 0.0%
+PASS noise suppression and no false activation
+PASS speech retained through RNNoise
+select all => select all / सुबह => select all (750ms compute)
+copy => copy / खापें => copy (371ms compute)
+scroll down => scroll down / सो गया => scroll down (576ms compute)
+new tab => new tab / न्यूज है => new tab (454ms compute)
+stop => stop / स्टाफ => stop (135ms compute)
+open notepad => open notepad / खैर => open notepad (420ms compute)
+type hello world => type hello world / छात्र गौरव => type hello world (632ms compute)
+यूट्यूब खोलो => you tube colo / यूट्यूब खोलो => open youtube (260ms compute)
+नीचे स्क्रॉल करो => niches of girl / नीचे स्क्रॉल करो => scroll down (651ms compute)
+ऊपर स्क्रॉल करो => oh birth control girl / ऊपर स्क्रॉल करो => scroll up (452ms compute)
+नया टैब खोलो => near of cool / नया टेप खोलो => new tab (277ms compute)
+गूगल खोलो => google cooler / गूगल खोलो => open google (157ms compute)
+रुको => rico / रुको => stop (244ms compute)
+नोटपैड खोलो => note bad colo / नोटपैड खोलो => open notepad (278ms compute)
+zoom in => zoom in / में => zoom in (830ms compute)
+previous tab => previous tab / प्रीवियस था => previous tab (921ms compute)
+भाई यूट्यूब खोलो => via you tube cool / भाई यूट्यूब खोलो => open youtube (241ms compute)
+अगला टैब => i'd loved do / अगला अतएव => i'd loved do (193ms compute)
+ऊपर जाओ => hooper joe / ऊपर जाओ => scroll up (182ms compute)
+Hey Glide, scroll down => scroll down / सो गया => scroll down (534ms compute) split wake
+Local fast route: 19/20 exact intents; 20 endpoints
+PASS speech endpoints
+PASS bilingual smoke threshold
+PASS sequence
+PASS literal text
+PASS exact id
+PASS natural language
+PASS find phrase
+PASS no dictation rewrite
+PASS ambiguous control
+PASS missing id
+PASS line breaks
+PASS mixed click
+PASS unknown verb
+PASS step limit
+PASS length
+10000 parses in 56 ms
+PASS compact voice bar
+PASS Hindi scroll
+PASS Hinglish navigation
+PASS encoded search
+PASS spoken search
+PASS live literal dictation
+PASS alternative wording review
+PASS risk review
+PASS form construction
+22 main assertions passed, 0 failed suites

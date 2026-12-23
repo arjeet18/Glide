@@ -1,0 +1,35 @@
+PASS Sarvam multipart configuration
+PASS code-mixed response
+PASS Whisper response
+PASS invalid response rejection
+PASS adapt to long speech
+PASS decline clipped tab
+PASS decline one-word fragments
+PASS recover Hindi GitHub
+PASS Hinglish app command
+PASS code-mixed tab navigation
+PASS code-mixed scroll
+PASS preserve mixed dictation
+PASS reject negated request
+PASS screen in Hinglish
+PASS number route
+PASS natural and sequential routing
+PASS preserve dictation and direct shortcuts
+PASS negated screen task
+PASS prefer complete label
+PASS duplicates remain ambiguous
+PASS bilingual volume
+PASS explicit mute controls
+PASS app and folder
+PASS switch and media
+PASS protect close
+PASS reject arbitrary launch
+PASS negation and dictation
+PASS reject conflicting actions
+open brave available=True
+open chrome available=True
+open edge available=True
+open vs code available=False
+open firefox available=False
+Laptop commands 26/26 wrong=0
+PASS laptop command threshold

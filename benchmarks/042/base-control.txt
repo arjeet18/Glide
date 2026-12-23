@@ -1,0 +1,28 @@
+PASS Sarvam multipart configuration
+PASS code-mixed response
+PASS Whisper response
+PASS invalid response rejection
+PASS adapt to long speech
+PASS decline clipped tab
+PASS decline one-word fragments
+PASS recover Hindi GitHub
+PASS Hinglish app command
+PASS code-mixed tab navigation
+PASS code-mixed scroll
+PASS preserve mixed dictation
+PASS reject negated request
+Loaded base.bin ctx 256 language auto in 803 ms
+MISS | भाई यूट्यूब खोलो | Bye Youtube Kolu. | bye youtube kolu | 3737 ms
+MISS | नीचे स्क्रॉल करो | niće skrollkaru. | niće skrollkaru | 1236 ms
+MISS | नया टैब खोलो | Naya teb kulu. | naya teb kulu | 1245 ms
+MISS | अगला टैब | Aglative | aglative | 1015 ms
+MISS | Open Notepad | Open "NodePad". | open nodepad | 1124 ms
+MATCH | Select all | Select all. | select all | 1118 ms
+MISS | ऊपर स्क्रॉल करो | Overs quzolcaro. | overs quzolcaro | 1124 ms
+MISS | गिट हब खोलो | جتهاب كله. | جتهاب كله | 1132 ms
+MISS | गूगल खोलो | Google Color. | google color | 1033 ms
+MATCH | Zoom out | zoom out. | zoom out | 817 ms
+MISS | पिछला टैब | Pich Latem. | pich latem | 988 ms
+MATCH | Open calculator | Open Calculator. | open calculator | 858 ms
+Summary base.bin: 3/12, median 1121 ms max 3737 ms
+PASS nonzero intent matches

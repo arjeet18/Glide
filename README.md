@@ -120,4 +120,3 @@ Design references were [Jiwa](https://github.com/AryaBandhu/jiwa) and [Freefall]
 Quit the regular voice bar before starting `bin\GlidePractice.exe`. This separate local tool shows eight prompts and measures the room. The mic stays open across prompts, including countdowns. It never executes the phrases. Closing the window stops the check. It can update the local speech threshold after a successful match. It does not store audio. The regular bar also has a Practice option for free-form testing.
 
 The latest automatic mode tries a small set of complete Hindi and English commands when the general decoders cannot identify a short phrase. It rejects unknown tokens and incomplete proposals from the restricted decoder. Wake mode does not use this fallback.
-

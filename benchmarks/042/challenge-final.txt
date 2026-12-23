@@ -1,0 +1,51 @@
+PASS Sarvam multipart configuration
+PASS code-mixed response
+PASS Whisper response
+PASS invalid response rejection
+PASS adapt to long speech
+PASS decline clipped tab
+PASS decline one-word fragments
+PASS recover Hindi GitHub
+PASS Hinglish app command
+PASS code-mixed tab navigation
+PASS code-mixed scroll
+PASS preserve mixed dictation
+PASS reject negated request
+भाई यूट्यूब खोलो | hey you tube [unk] | भाई यूट्यूब खोलो | open youtube
+नीचे स्क्रॉल करो | [unk] | नीचे स्क्रॉल करो | scroll down
+नया टैब खोलो | [unk] | नया टैब खोलो | new tab
+अगला टैब | [unk] | अगला टैब | next tab
+Open Notepad | open notepad |  | open notepad
+Select all | select all |  | select all
+ऊपर स्क्रॉल करो | [unk] | ऊपर स्क्रॉल करो | scroll up
+गिट हब खोलो | git hub [unk] | गिट हब खोलो | open github
+आज मौसम अच्छा है | [unk] | [unk] |
+Fallback | today's weather is good
+मेरी बात सुनो | [unk] | वापस खोलो |
+Fallback | میری باتسنو
+I was looking at the clock | [unk] |  |
+Fallback | i was looking at the clock
+The next train is late | next [unk] | सेलेक्ट |
+Fallback | the next train is late
+I watched a video on YouTube | [unk] you tube | यूट्यूब |
+Fallback | i watched a video on youtube
+I did not say open calculator | [unk] open calculator | जाओ |
+Fallback | i did not say open calculator
+Can you call me tomorrow | [unk] |  |
+Fallback | call me tomorrow
+Nothing to do here | [unk] | यूट्यूब |
+Fallback | nothing to do here
+There is a notebook on the table | [unk] |  |
+Fallback | there is a notebook on the table
+the window is open | [unk] open | जाओ |
+Fallback | the window is open
+Don't open Notepad | down open notepad |  |
+Fallback | cancel
+मुझे तब बताना | [unk] | सब |
+Fallback | مجھی تبطانا
+नहीं अभी नहीं | [unk] | अगला |
+Fallback | nih abri nih i
+PASS no unwanted fallback commands
+Quick with added noise: 8/8 correct, 0 wrong, 0/13 unwanted triggers
+PASS all challenge shortcuts correct
+PASS interruption cancels outstanding transcription

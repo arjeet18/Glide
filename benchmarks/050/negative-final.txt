@@ -1,0 +1,50 @@
+PASS Sarvam multipart configuration
+PASS code-mixed response
+PASS Whisper response
+PASS invalid response rejection
+PASS adapt to long speech
+PASS decline clipped tab
+PASS decline one-word fragments
+PASS recover Hindi GitHub
+PASS Hinglish app command
+PASS code-mixed tab navigation
+PASS code-mixed scroll
+PASS preserve mixed dictation
+PASS reject negated request
+PASS bilingual volume
+PASS explicit mute controls
+PASS app and folder
+PASS switch and media
+PASS protect close
+PASS reject arbitrary launch
+PASS negation and dictation
+PASS reject conflicting actions
+open brave available=True
+open chrome available=True
+open edge available=True
+open vs code available=False
+open firefox available=False
+भाई यूट्यूब खोलो | hey you tube [unk] | भाई यूट्यूब खोलो | open youtube
+नीचे स्क्रॉल करो | [unk] | नीचे स्क्रॉल करो | scroll down
+नया टैब खोलो | [unk] | नया टैब खोलो | new tab
+अगला टैब | [unk] | अगला टैब | next tab
+Open Notepad | open notepad |  | open notepad
+Select all | select all |  | select all
+ऊपर स्क्रॉल करो | [unk] | ऊपर स्क्रॉल करो | scroll up
+गिट हब खोलो | git hub [unk] | गिट हब खोलो | open github
+आज मौसम अच्छा है | [unk] | आवाज [unk] |
+मेरी बात सुनो | [unk] | वापस खोलो |
+I was looking at the clock | [unk] |  |
+The next train is late | the next [unk] | सेलेक्ट |
+I watched a video on YouTube | [unk] studio on you tube | आवाज यूट्यूब |
+I did not say open calculator | [unk] open calculator |  |
+Can you call me tomorrow | [unk] | दिखाओ |
+Nothing to do here | [unk] | यूट्यूब |
+There is a notebook on the table | [unk] |  |
+the window is open | the windows open | जाओ |
+Don't open Notepad | down open notepad |  |
+मुझे तब बताना | [unk] | सब गाना |
+नहीं अभी नहीं | [unk] | अगला |
+Quick with added noise: 8/8 correct, 0 wrong, 0/13 unwanted triggers
+PASS all challenge shortcuts correct
+PASS interruption cancels outstanding transcription

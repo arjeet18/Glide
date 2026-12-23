@@ -1,0 +1,105 @@
+PASS Sarvam multipart configuration
+PASS code-mixed response
+PASS Whisper response
+PASS invalid response rejection
+PASS adapt to long speech
+PASS decline clipped tab
+PASS decline one-word fragments
+PASS recover Hindi GitHub
+PASS Hinglish app command
+PASS code-mixed tab navigation
+PASS code-mixed scroll
+PASS preserve mixed dictation
+PASS reject negated request
+PASS screen in Hinglish
+PASS number route
+PASS natural and sequential routing
+PASS preserve dictation and direct shortcuts
+PASS negated screen task
+PASS Hinglish label request
+PASS prefer complete label
+PASS duplicates remain ambiguous
+PASS bilingual volume
+PASS explicit mute controls
+PASS app and folder
+PASS switch and media
+PASS protect close
+PASS reject arbitrary launch
+PASS negation and dictation
+PASS reject conflicting actions
+open brave available=True
+open chrome available=True
+open edge available=True
+open vs code available=False
+open firefox available=False
+PASS full Hindi GitHub command recovered
+PASS partial command rejected
+PASS ambiguous tab rejected
+PASS known command preserved
+PASS Hinglish prefix
+PASS Hindi compound verb
+PASS mixed search
+PASS Hindi up
+PASS Hindi next tab
+PASS Romanized next tab
+PASS custom shortcut
+PASS custom vocabulary
+PASS literal isolation
+PASS background rejection
+PASS wake and act
+PASS one-shot wake
+PASS interrupt without wake
+PASS delayed echo detected
+PASS synthetic echo reduced
+Paced select all => select all after 318 ms
+Paced गूगल खोलो => गूगल खोलो after 337 ms
+Paced scroll down => scroll down after 319 ms
+Paced नीचे स्क्रॉल करो => नीचे स्क्रॉल करो after 330 ms
+Paced open notepad => open notepad after 325 ms
+Paced रुको => रुको after 355 ms
+Paced matches 6/6
+Paced median 327 ms, max 355 ms
+PASS paced voice route
+PASS sequence
+PASS literal text
+PASS exact id
+PASS natural language
+PASS find phrase
+PASS no dictation rewrite
+PASS ambiguous control
+PASS missing id
+PASS line breaks
+PASS mixed click
+PASS unknown verb
+PASS step limit
+PASS length
+10000 parses in 62 ms
+PASS compact voice bar
+PASS Hindi scroll
+PASS Hinglish navigation
+PASS encoded search
+PASS spoken search
+PASS live literal dictation
+PASS alternative wording review
+PASS risk review
+PASS form construction
+Model: copy all the text => select all then copy (2 ms)
+PASS expected plan
+Model: open a fresh browser tab => new tab (4164 ms)
+PASS expected plan
+Model: move down one page => scroll down (1386 ms)
+PASS expected plan
+PASS voice to maximize window in disposable window
+End of synthetic speech to maximize window received 359 ms
+PASS point and speak hit test
+PASS scan and match
+PASS cancel before dispatch
+PASS stale title
+PASS invoke button once
+PASS literal Unicode input
+PASS selection shortcut
+20 verified replacements p50 21.8 ms p95 38.0 ms
+PASS repeated replacements
+Window OCR: Report 19 Fixture action
+PASS window OCR
+35 main assertions passed, 0 failed suites

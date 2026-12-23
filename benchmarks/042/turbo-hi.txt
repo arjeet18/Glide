@@ -1,0 +1,28 @@
+PASS Sarvam multipart configuration
+PASS code-mixed response
+PASS Whisper response
+PASS invalid response rejection
+PASS adapt to long speech
+PASS decline clipped tab
+PASS decline one-word fragments
+PASS recover Hindi GitHub
+PASS Hinglish app command
+PASS code-mixed tab navigation
+PASS code-mixed scroll
+PASS preserve mixed dictation
+PASS reject negated request
+Loaded turbo.bin ctx 192 language hi in 1872 ms
+MATCH | भाई यूट्यूब खोलो | भाई YouTube खोलो | open youtube | 14182 ms
+MATCH | नीचे स्क्रॉल करो | नीचे स्क्रोल करो | scroll down | 10953 ms
+MISS | नया टैब खोलो | ने तेब कोलो | ने तेब कोलो | 8337 ms
+MISS | अगला टैब | अगलतेम | अगलतेम | 9174 ms
+MISS | Open Notepad | luckyäft 반� vigilant | luckyäft 반� vigilant | 29455 ms
+MISS | Select all | setup all | setup all | 25536 ms
+MATCH | ऊपर स्क्रॉल करो | उपर स्क्रोल करो. | scroll up | 8594 ms
+MISS | गिट हब खोलो | गित हब कोलो | गित हब कोलो | 9458 ms
+MISS | गूगल खोलो | गुगल कोलो | गुगल कोलो | 9636 ms
+MISS | Zoom out | zao | zao | 22235 ms
+MISS | पिछला टैब | पिचला तिम | पिचला तिम | 9859 ms
+MISS | Open calculator | open okay hold no memory | open okay hold no memory | 26057 ms
+Summary turbo.bin: 3/12, median 10406 ms max 29455 ms
+PASS nonzero intent matches
