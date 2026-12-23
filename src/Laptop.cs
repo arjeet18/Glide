@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 using NAudio.CoreAudioApi;
@@ -57,10 +58,49 @@ public static class Laptop {
         {"विंडो बंद करो","close window"},{"tab band karo","close tab"},{"window band karo","close window"},
         {"window badlo","switch window"},{"desktop dikhao","show desktop"}
     };
-    public static string Canonical(string s){string value;return aliases.TryGetValue(s,out value)?value:s;}
-    public static bool Known(string s){return sound.Contains(s)||chords.ContainsKey(s)||pages.ContainsKey(s)||programs.ContainsKey(s);}
+    static readonly string[] NumberWords={"zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"};
+    static readonly string[] TensWords={"","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"};
+    static string NumberPhrase(int value){
+        if(value<NumberWords.Length)return NumberWords[value];
+        if(value==100)return "one hundred";
+        return TensWords[value/10]+(value%10==0?"":" "+NumberWords[value%10]);
+    }
+    static bool TryNumber(string text,out int value){
+        if(Int32.TryParse(text,out value))return true;
+        text=text.ToLowerInvariant().Replace("-"," ").Trim();
+        if(text=="one hundred"){value=100;return true;}
+        int exact=Array.IndexOf(NumberWords,text);
+        if(exact>=0){value=exact;return true;}
+        string[] parts=text.Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries);
+        if(parts.Length>=1 && parts.Length<=2){
+            int tens=Array.IndexOf(TensWords,parts[0]);
+            int ones=parts.Length==2?Array.IndexOf(NumberWords,parts[1]):0;
+            if(tens>=2 && tens<=9 && (parts.Length==1 || ones>=1 && ones<=9)){value=tens*10+ones;return true;}
+        }
+        value=0;return false;
+    }
+    static bool TryVolume(string s,out int value){
+        var match=Regex.Match(s??"",@"^(?:set )?volume(?: to)? (.+?)(?:\s*(?:percent|%))?$",RegexOptions.IgnoreCase);
+        if(match.Success && TryNumber(match.Groups[1].Value.Trim(),out value) && value>=0 && value<=100)return true;
+        value=0;return false;
+    }
+    public static string Canonical(string s){
+        string value;
+        if(aliases.TryGetValue(s,out value))return value;
+        int percent;
+        return TryVolume(s,out percent)?"set volume to "+percent:s;
+    }
+    public static bool Known(string s){
+        s=Canonical(s);
+        int requested;
+        return sound.Contains(s)||TryVolume(s,out requested)||chords.ContainsKey(s)||pages.ContainsKey(s)||programs.ContainsKey(s);
+    }
     public static bool Review(string s){return s=="close window"||s=="close tab"||s=="take screenshot";}
-    public static readonly string[] English=sound.Select(s=>s=="unmute sound"?"sound on":s).Concat(chords.Keys).Concat(pages.Keys).Concat(programs.Keys)
+    static readonly string[] VolumePhrases=Enumerable.Range(0,101).SelectMany(i=>{
+        string digits=i.ToString(),words=NumberPhrase(i);
+        return new[]{"set volume to "+digits+" percent","volume "+digits+" percent","set volume to "+words+" percent","volume "+words+" percent"};
+    }).ToArray();
+    public static readonly string[] English=sound.Select(s=>s=="unmute sound"?"sound on":s).Concat(VolumePhrases).Concat(chords.Keys).Concat(pages.Keys).Concat(programs.Keys)
         .Concat("open file explorer|move left|move right|maximize window|minimize window|restore window|go forward|address bar|reset zoom|go to the top|go to the bottom|repeat that|open gmail|open maps|open chat g p t|open blue tooth|open wi fi|switch windows|open files|open visual studio code".Split('|')).ToArray();
     public static readonly string[] Hindi=aliases.Keys.Where(x=>x.All(c=>c==' '||c>=0x900)).ToArray();
     public static string ProgramPath(string name){
@@ -73,12 +113,15 @@ public static class Laptop {
     }
     public static bool TryApply(string command,WindowRef window,CancellationToken token){
         if(!Known(command))return false;
-        if(sound.Contains(command)){
+        int requestedVolume;
+        bool setVolume=TryVolume(command,out requestedVolume);
+        if(sound.Contains(command)||setVolume){
             using(var devices=new MMDeviceEnumerator())
             using(var output=devices.GetDefaultAudioEndpoint(DataFlow.Render,Role.Multimedia)){
                 var volume=output.AudioEndpointVolume;
                 Desktop.Check(window,true);token.ThrowIfCancellationRequested();
-                if(command=="volume up" || command=="volume down")
+                if(setVolume) volume.MasterVolumeLevelScalar=requestedVolume/100f;
+                else if(command=="volume up" || command=="volume down")
                     volume.MasterVolumeLevelScalar=Math.Max(0f,Math.Min(1f,volume.MasterVolumeLevelScalar+(command=="volume up"?.05f:-.05f)));
                 else volume.Mute=command=="toggle mute"?!volume.Mute:command=="mute sound";
             }

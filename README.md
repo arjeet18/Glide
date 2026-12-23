@@ -2,10 +2,10 @@
 
 ![The Glide voice bar processing a phrase](bar.png)
 
-**0.7.0 preview · Windows x64 · MIT**
+**0.7.1 preview · Windows x64 · MIT**
 First run one of the setup commands below from PowerShell in the extracted source folder. The script downloads and verifies dependencies, then builds Glide.
 
-Open in\Glide07.exe and keep working in your current app. A small floating bar appears below the webcam, centered on the primary display. It starts listening immediately. The camera is never accessed. Use in\Glide07.exe --paused to launch with the mic off.
+Open `bin\Glide07.exe` and keep working in your current app. A small floating bar appears below the webcam, centered on the primary display. It starts listening immediately. The camera is never accessed. Use `bin\Glide07.exe --paused` to launch with the mic off.
 
 ## Screen guide in 0.7
 
@@ -31,7 +31,7 @@ Quit an older bar from its three-dot menu before opening this build. Choose **Qu
 
 | Task | Try saying |
 | --- | --- |
-| Audio | Volume up · Awaaz kam karo · Mute sound · Sound on · Play pause · Agla gana |
+| Audio | Volume up · Awaaz kam karo · Set volume to 35 percent · Volume fifty percent · Mute sound · Sound on · Play pause · Agla gana |
 | Windows | Maximize window · Move left · Move right · Switch window · Show desktop · Task view |
 | Workspaces | New desktop · Desktop left · Desktop right |
 | Files | Open file explorer · Open downloads · Open pictures · Open documents |
@@ -40,7 +40,7 @@ Quit an older bar from its three-dot menu before opening this build. Choose **Qu
 | Browser | Naya tab kholo · Agla tab · Address bar · Zoom in · Go back · Open YouTube |
 | Review first | Close tab · Close window · Take screenshot |
 
-Volume changes by five percentage points per request. Play pause toggles media playback. Screenshot opens the Windows snipping overlay. For review requests, say **confirm** within ten seconds while the same window is focused, or say **cancel**. Keyboard actions depend on Windows allowing simulated input and on the foreground app supporting the shortcut. App launching uses fixed paths. Firefox and Visual Studio Code work only when installed in supported locations. The assistant cannot operate every app or control elevated and secure desktop prompts.
+Volume up and down change the level by five percentage points. Say **set volume to 35 percent** or **volume fifty percent** to choose an exact level from 0 to 100. Play pause toggles media playback. Screenshot opens the Windows snipping overlay. For review requests, say **confirm** within ten seconds while the same window is focused, or say **cancel**. Keyboard actions depend on Windows allowing simulated input and on the foreground app supporting the shortcut. App launching uses fixed paths. Firefox and Visual Studio Code work only when installed in supported locations. The assistant cannot operate every app or control elevated and secure desktop prompts.
 
 For a 20-command test of Quick mode, quit the voice bar and open **Live voice check.cmd**. Click Start and read each prompt once when SPEAK appears. The test uses the selected microphone and local Whisper Base fallback. It never executes commands. Closing the window stops capture. The most recent score and expected and recognized command labels are stored in `bin/live-check.txt`. No audio is saved. A score of 19/20 is 95% on this set only.
 
@@ -122,4 +122,3 @@ Design references were [Jiwa](https://github.com/AryaBandhu/jiwa) and [Freefall]
 Quit the regular voice bar before starting `bin\GlidePractice.exe`. This separate local tool shows eight prompts and measures the room. The mic stays open across prompts, including countdowns. It never executes the phrases. Closing the window stops the check. It can update the local speech threshold after a successful match. It does not store audio. The regular bar also has a Practice option for free-form testing.
 
 The latest automatic mode tries a small set of complete Hindi and English commands when the general decoders cannot identify a short phrase. It rejects unknown tokens and incomplete proposals from the restricted decoder. Wake mode does not use this fallback.
-

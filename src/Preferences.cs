@@ -66,7 +66,7 @@ public class VoiceOptions : Form {
         c.SetBounds(x,y,w,h);c.Text=text;Controls.Add(c);
     }
     public VoiceOptions(Preferences p,string last) {
-        Text="Glide 0.7.0  •  Voice and shortcuts";TopMost=true;
+        Text="Glide 0.7.1  •  Voice and shortcuts";TopMost=true;
         StartPosition=FormStartPosition.CenterScreen;FormBorderStyle=FormBorderStyle.FixedDialog;
         MaximizeBox=false;MinimizeBox=false;Font=new Font("Segoe UI",10);
         ClientSize=new Size(560,590);BackColor=Color.FromArgb(23,28,37);ForeColor=Color.WhiteSmoke;

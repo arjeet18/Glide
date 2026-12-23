@@ -54,7 +54,7 @@ public class App : Form {
         MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
         var logo=Place(new Label(),"Glide",22,12,180,46);
         logo.Font=new Font("Segoe UI",22,FontStyle.Bold);
-        Place(new Label(),"GLIDE   /   WINDOWS     •     0.7.0",381,29,245,27).ForeColor=mint;
+        Place(new Label(),"GLIDE   /   WINDOWS     •     0.7.1",381,29,245,27).ForeColor=mint;
         Caption("01     TARGET WINDOW",71);
         windows.DropDownStyle=ComboBoxStyle.DropDownList;
         Place(windows,"",24,98,395,32);
