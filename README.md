@@ -3,7 +3,9 @@
 ![The Glide voice bar processing a phrase](bar.png)
 
 **0.7.0 preview · Windows x64 · MIT**
-Open `bin\Glide07.exe` and keep working in your current app. A small floating bar appears below the webcam, centered on the primary display. It starts listening immediately. The camera is never accessed. Use `bin\Glide07.exe --paused` to launch with the mic off.
+First run one of the setup commands below from PowerShell in the extracted source folder. The script downloads and verifies dependencies, then builds Glide.
+
+Open in\Glide07.exe and keep working in your current app. A small floating bar appears below the webcam, centered on the primary display. It starts listening immediately. The camera is never accessed. Use in\Glide07.exe --paused to launch with the mic off.
 
 ## Screen guide in 0.7
 
@@ -120,3 +122,4 @@ Design references were [Jiwa](https://github.com/AryaBandhu/jiwa) and [Freefall]
 Quit the regular voice bar before starting `bin\GlidePractice.exe`. This separate local tool shows eight prompts and measures the room. The mic stays open across prompts, including countdowns. It never executes the phrases. Closing the window stops the check. It can update the local speech threshold after a successful match. It does not store audio. The regular bar also has a Practice option for free-form testing.
 
 The latest automatic mode tries a small set of complete Hindi and English commands when the general decoders cannot identify a short phrase. It rejects unknown tokens and incomplete proposals from the restricted decoder. Wake mode does not use this fallback.
+
