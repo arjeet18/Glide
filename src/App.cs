@@ -26,7 +26,7 @@ public class App : Form {
         Application.SetCompatibleTextRenderingDefault(false);
         using(var instance=new Mutex(false,"Local\\GlideVoiceBar",out ownsInstance)) {
             if(ownsInstance) Application.Run(new Bar());
-            else MessageBox.Show("Another Glide bar is running. Choose Quit Glide from its three-dot menu, then reopen this version.","Glide 0.7");
+            else MessageBox.Show("Another Glide bar is running. Choose Quit Glide from its three-dot menu, then reopen this version.","Glide 0.8");
         }
     }
     static bool ownsInstance;
@@ -54,7 +54,7 @@ public class App : Form {
         MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
         var logo=Place(new Label(),"Glide",22,12,180,46);
         logo.Font=new Font("Segoe UI",22,FontStyle.Bold);
-        Place(new Label(),"GLIDE   /   WINDOWS     •     0.7.1",381,29,245,27).ForeColor=mint;
+        Place(new Label(),"GLIDE   /   WINDOWS     •     0.8.0",381,29,245,27).ForeColor=mint;
         Caption("01     TARGET WINDOW",71);
         windows.DropDownStyle=ComboBoxStyle.DropDownList;
         Place(windows,"",24,98,395,32);

@@ -2,12 +2,12 @@
 
 ![The Glide voice bar processing a phrase](bar.png)
 
-**0.7.1 preview · Windows x64 · MIT**
+**0.8.0 preview · Windows x64 · MIT**
 First run one of the setup commands below from PowerShell in the extracted source folder. The script downloads and verifies dependencies, then builds Glide.
 
 Open `bin\Glide07.exe` and keep working in your current app. A small floating bar appears below the webcam, centered on the primary display. It starts listening immediately. The camera is never accessed. Use `bin\Glide07.exe --paused` to launch with the mic off.
 
-## Screen guide in 0.7
+## Screen guide in 0.8
 
 Quit any older bar first. Open a normal Windows app, keep it focused and try these phrases.
 
@@ -18,10 +18,11 @@ Quit any older bar first. Open a normal Windows app, keep it focused and try the
 | “Settings pe click karo” | Glide looks for a matching control by name and then checks visible text. |
 | “I want a paper copy of this document” | If Print is visible, the local matching model can suggest it. |
 | “Focus project name” | Proposes focusing a named field. After confirming, use a separate “type …” request. |
+| “Summarize this page” | Reads visible text with Windows OCR and shows a short local AI summary. |
 | “Click Settings then click Appearance” | Review each step. Glide scans again between steps in the same window. |
 | “Confirm action” or “cancel” | Perform the displayed action or discard it. Screen proposals expire after 25 seconds. |
 
-While the voice bar is listening, Glide can refresh a local view of the focused app about once a second. This lets a spoken screen request use a recent control list and OCR text without waiting for a fresh scan. The view stays in memory on this computer; Glide does not save screenshots or send them to a model. Capture stops when you pause or quit. Glide skips the view while a password field has focus. In the three-dot menu, turn off **Live screen · local** to use on-request scans instead. The guide uses Windows accessibility, Windows OCR and a local English text matching model. If you select cloud speech, detected audio still goes to that provider. Nearby speech can trigger requests and confirmations. Pause with Ctrl+Alt+X for sensitive work.
+While the voice bar is listening, Glide can refresh a local view of the focused app about once a second. This lets a spoken screen request use a recent control list and OCR text without waiting for a fresh scan. The view stays in memory on this computer; Glide does not save screenshots. Capture stops when you pause or quit. Glide skips the view while a password field has focus. In the three-dot menu, turn off **Live screen · local** to use on-request scans instead. The guide uses Windows accessibility and OCR. **Summarize this page** sends extracted text only to the bundled local Qwen model; it never sends page content to a cloud service. If you select cloud speech, detected audio still goes to that provider. Nearby speech can trigger requests and confirmations. Pause with Ctrl+Alt+X for sensitive work.
 
 Glide can review up to four sequential control requests and inspect up to 100 controls per scan. It can click, focus, select and toggle supported controls. For an OCR match it checks the visible label against a single accessible control and checks again before execution. It cannot reliably operate games, protected windows, unlabeled canvases or inaccessible controls. It stops the sequence when another window takes focus. “Sent · check result” means the effect could not be verified. Avoid repeating a consequential action without checking.
 
@@ -93,7 +94,7 @@ Glide supports specific commands, short keyboard sequences and named buttons exp
 * **Whisper Large v3 Turbo** uses the local Q5 model with Hindi selected. This is an experimental option for Hindi-led speech. It can take tens of seconds on CPU and can mishear English. The full installer includes both models. Local transcription runs on a loopback port.
 * **Sarvam Saaras v4** is optional. Select the cloud entry and enter your own key in the masked dialog. Pressing play sends detected speech, including incidental speech, to Sarvam in [code-mixed mode](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe). Charges may apply. Glide keeps the key in memory for this session. Practice and wake mode keep speech local.
 * **Groq Whisper** is optional. Enter your own API key in the masked field in Glide. Enabling this mode and pressing play sends detected speech segments, including incidental speech, to Groq for transcription. Charges may apply. The key is held in process memory. Switching engines or exiting clears the app reference. See [Groq speech documentation](https://console.groq.com/docs/speech-to-text).
-* Live screen view is processed on the computer and kept in memory; screenshots are not sent to a model or saved. Named screen requests use the recent view when available and can scan Windows accessibility and OCR on demand. The manual Advanced panel retains local OCR, typed commands, one-phrase speech and optional Ollama. Avoid running both microphones at the same time.
+* Live screen view is processed on the computer and kept in memory; screenshots are not sent to a model or saved. Named screen requests use the recent view when available and can scan Windows accessibility and OCR on demand. A page summary sends OCR text to the bundled local Qwen model only after you ask for one. The manual Advanced panel retains local OCR, typed commands, one-phrase speech and optional Ollama. Avoid running both microphones at the same time.
 * The local Qwen model can classify a limited set of requests via the word “assist”. Suggestions require confirmation. The first model request can take several seconds.
 
 ## Install, build and test

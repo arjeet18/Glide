@@ -33,20 +33,26 @@ public static class ScreenActions {
         return meanings.TryGetValue(label,out meaning)?label+" · "+meaning:label;
     }
     public static readonly string[] Numbers="one two three four five six seven eight".Split(' ');
-    public static readonly string[] English=Numbers.Select(n=>"choose "+n).Concat(new[]{"show numbers","show screen","more choices","previous choices","read screen","confirm action"}).ToArray();
+    public static readonly string[] English=Numbers.Select(n=>"choose "+n).Concat(new[]{
+        "show numbers","show screen","more choices","previous choices","read screen","confirm action",
+        "summarize this page","summarize the page","summarize this screen","summarize the screen",
+        "what is this page about","describe this page","describe this screen"
+    }).ToArray();
     public static readonly string[] Hindi={"स्क्रीन दिखाओ","नंबर दिखाओ"};
     public static string Normalize(string s){
         if(Regex.IsMatch(s,@"^(?:show (?:numbers|screen|buttons|controls)|what(?:'s| is) on (?:my |the )?screen|screen dikhao|number dikhao|स्क्रीन दिखाओ|नंबर दिखाओ)\??$"))return "show numbers";
+        if(Regex.IsMatch(s,@"^(?:summari[sz]e (?:this|the) (?:page|screen)|what is this (?:page|screen) about|describe this (?:page|screen)|tell me what (?:i am|i'm) looking at)\??$",RegexOptions.IgnoreCase))return "summarize screen";
         var m=Regex.Match(s,@"^(?:choose|number|click number|option) (one|two|three|four|five|six|seven|eight|[1-8])$");
         if(!m.Success)return s;
         var n=m.Groups[1].Value;
         return "choose "+(n.Length==1?n:(Array.IndexOf(Numbers,n)+1).ToString());
     }
     public static bool Navigation(string s){return Regex.IsMatch(s,@"^(show numbers|more choices|previous choices|choose [1-8])$");}
+    public static bool Insight(string s){return s=="summarize screen";}
     public static bool Goal(string s){
         if(s.StartsWith("type ") || s.StartsWith("write ") || s.StartsWith("open notepad then type "))return false;
         if(s.StartsWith("open ") && !Language.Known(s))return true;
-        return Navigation(s) || Regex.IsMatch(s,@"^(?:on screen |on this screen |screen |look for |focus |choose |select (?!all\b)|toggle |help me |i want |i need |can you |please |go to (?!the top|the bottom)|click (?!this$))") ||
+        return Navigation(s) || Insight(s) || Regex.IsMatch(s,@"^(?:on screen |on this screen |screen |look for |focus |choose |select (?!all\b)|toggle |help me |i want |i need |can you |please |go to (?!the top|the bottom)|click (?!this$))") ||
             (s.Contains(" ") && !Language.Known(s) && !Regex.IsMatch(s,@"^(?:assist|switch to|open|press button|search|find|google|web search|confirm|click this)\b"));
     }
     public static string Clean(string text,int max=68){
@@ -176,6 +182,21 @@ public sealed class ScreenGuide {
         ScreenActions.Check(w);
         if(Active && (Expired() || window.Handle!=w.Handle || window.Pid!=w.Pid || window.Title!=w.Title)){
             Clear();throw new Exception("Screen changed · ask again");
+        }
+        if(ScreenActions.Insight(s)){
+            Clear();window=w;int current=version;
+            var frame=Live==null?null:Live.Read(w);
+            var lines=frame!=null && frame.Lines!=null?frame.Lines:
+                await Task.Run(()=>Vision.Inspect(w,token));
+            token.ThrowIfCancellationRequested();if(current!=version)throw new OperationCanceledException();
+            ScreenActions.Check(w);
+            string page=String.Join("\n",lines.Select(l=>ScreenActions.Clean(l.Text,180)).Where(t=>t.Length>0));
+            if(page.Length==0)throw new Exception("No readable page text");
+            string summary=await Task.Run(()=>Planner.SummarizeScreen(page,token));
+            token.ThrowIfCancellationRequested();if(current!=version)throw new OperationCanceledException();
+            ScreenActions.Check(w);
+            Render("GLIDE   /   Local page summary",summary,"OCR text stays on this PC · say “cancel” to dismiss");
+            return "Summary ready";
         }
         if(s=="confirm action" || s=="confirm"){
             if(candidate==null)throw new Exception("Choose a control first");

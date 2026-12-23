@@ -13,7 +13,7 @@ public static class Language {
         foreach(var raw in new[]{english,hindi}) {
             if(String.IsNullOrWhiteSpace(raw) || raw.Contains("[unk]") || !raw.Contains(" "))continue;
             string s=p.Resolve(raw);
-            if(ScreenActions.Navigation(s) || s=="read this" || raw=="confirm action"){hits.Add(raw);continue;}
+            if(ScreenActions.Navigation(s) || ScreenActions.Insight(s) || s=="read this" || raw=="confirm action"){hits.Add(raw);continue;}
             if(Laptop.Known(s) || Regex.IsMatch(s,@"^(?:select all|scroll up|scroll down|new tab|next tab|previous tab|back|forward|address bar|reset zoom|top|bottom|repeat that|move left|move right|maximize|minimize|restore window|zoom in|zoom out|open (?:file explorer|youtube|github|notepad|calculator|google|gmail|maps|chatgpt))$"))
                 hits.Add(raw);
         }
@@ -30,7 +30,7 @@ public static class Language {
     }
     public static bool Known(string s) {
         if(String.IsNullOrWhiteSpace(s))return false;
-        if(Laptop.Known(s) || ScreenActions.Navigation(s))return true;
+        if(Laptop.Known(s) || ScreenActions.Navigation(s) || ScreenActions.Insight(s))return true;
         if(LiveCommands.Web(s)!=null || Commands.Keys.ContainsKey(s))return true;
         if(Regex.IsMatch(s,@"^(?:confirm|cancel|stop|no|open notepad|open file explorer|open calculator|move right|move left|restore window|maximize|minimize|click this|repeat that|second one|first one|read this|show buttons|hey glide)$"))return true;
         try {Commands.Parse(s,new List<ControlRef>());return true;}catch(ArgumentException){return false;}
