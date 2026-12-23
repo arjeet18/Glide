@@ -18,7 +18,7 @@ Quit any older bar first. Open a normal Windows app, keep it focused and try the
 | “Settings pe click karo” | Glide looks for a matching control by name and then checks visible text. |
 | “I want a paper copy of this document” | If Print is visible, the local matching model can suggest it. |
 | “Focus project name” | Proposes focusing a named field. After confirming, use a separate “type …” request. |
-| “Summarize this page” | Reads visible text with Windows OCR and shows a short local AI summary. |
+| “Summarize this page” | Reads visible text with Windows OCR and shows a short summary from local Qwen. Requires the AI pack (`setup.ps1 -AI`). |
 | “Click Settings then click Appearance” | Review each step. Glide scans again between steps in the same window. |
 | “Confirm action” or “cancel” | Perform the displayed action or discard it. Screen proposals expire after 25 seconds. |
 
