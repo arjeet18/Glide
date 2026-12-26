@@ -1,5 +1,9 @@
 # Glide · voice bar for Windows
 
+[Download Windows source ZIP](https://github.com/arjeet18/Glide/archive/refs/heads/main.zip) · [Setup instructions](#install-build-and-test)
+
+Extract the ZIP first. This preview requires a local build. To start with the microphone off, use `bin\Glide07.exe --paused` after setup.
+
 ![The Glide voice bar processing a phrase](bar.png)
 
 **0.8.0 preview · Windows x64 · MIT**
