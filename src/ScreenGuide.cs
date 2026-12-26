@@ -184,16 +184,16 @@ public sealed class ScreenGuide {
             Clear();throw new Exception("Screen changed · ask again");
         }
         if(ScreenActions.Insight(s)){
-            Clear();window=w;int current=version;
-            var frame=Live==null?null:Live.Read(w);
-            var lines=frame!=null && frame.Lines!=null?frame.Lines:
+            Clear();window=w;int summaryVersion=version;
+            var summaryFrame=Live==null?null:Live.Read(w);
+            var lines=summaryFrame!=null && summaryFrame.Lines!=null?summaryFrame.Lines:
                 await Task.Run(()=>Vision.Inspect(w,token));
-            token.ThrowIfCancellationRequested();if(current!=version)throw new OperationCanceledException();
+            token.ThrowIfCancellationRequested();if(summaryVersion!=version)throw new OperationCanceledException();
             ScreenActions.Check(w);
             string page=String.Join("\n",lines.Select(l=>ScreenActions.Clean(l.Text,180)).Where(t=>t.Length>0));
             if(page.Length==0)throw new Exception("No readable page text");
             string summary=await Task.Run(()=>Planner.SummarizeScreen(page,token));
-            token.ThrowIfCancellationRequested();if(current!=version)throw new OperationCanceledException();
+            token.ThrowIfCancellationRequested();if(summaryVersion!=version)throw new OperationCanceledException();
             ScreenActions.Check(w);
             Render("GLIDE   /   Local page summary",summary,"OCR text stays on this PC · say “cancel” to dismiss");
             return "Summary ready";
