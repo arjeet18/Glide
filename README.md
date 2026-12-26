@@ -1,5 +1,9 @@
 # Glide · voice bar for Windows
 
+**[Download Glide for Windows x64 (preview ZIP)](https://github.com/arjeet18/Glide/releases/download/v0.8.0-preview/Glide-Windows-Setup.zip)**
+
+Extract all files and double-click `Setup-Glide.cmd`. Allow 5 GB free and an internet connection. Setup builds locally and launches with the microphone paused. If scripts are restricted, see the manual instructions below.
+
 [Download Windows source ZIP](https://github.com/arjeet18/Glide/archive/refs/heads/main.zip) · [Setup instructions](#install-build-and-test)
 
 Extract the ZIP first. This preview requires a local build. To start with the microphone off, use `bin\Glide07.exe --paused` after setup.
