@@ -1,0 +1,26 @@
+name: Publish v0.8.0-preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v0.8.0-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - shell: powershell
+        run: |
+          .\setup.ps1
+          .\build.cmd test
+          if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.8.0-preview --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Glide v0.8.0-preview" --notes "Windows x64 source preview. Extract the source ZIP and follow the setup instructions at https://github.com/arjeet18/Glide#install-build-and-test . Launch with --paused to keep the microphone off."
