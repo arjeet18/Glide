@@ -16,11 +16,28 @@ jobs:
           persist-credentials: false
       - shell: powershell
         run: |
-          .\setup.ps1
+          .\setup.ps1 -CoreOnly
           .\build.cmd test
           if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
+          git archive HEAD -o source.zip
+          Expand-Archive source.zip -DestinationPath Glide
+          @'
+          @echo off
+          cd /d "%~dp0"
+          echo Glide downloads speech models and builds locally. Allow 5 GB free.
+          echo Setup starts Glide with the microphone paused.
+          pause
+          powershell.exe -NoProfile -File ".\setup.ps1"
+          if errorlevel 1 (
+            echo Setup failed. See README.md for requirements.
+            pause
+            exit /b 1
+          )
+          start "" "bin\Glide07.exe" --paused
+          '@ | Set-Content Glide\Setup-Glide.cmd -Encoding ASCII
+          Compress-Archive -Path Glide -DestinationPath Glide-Windows-Setup.zip
       - shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.8.0-preview --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Glide v0.8.0-preview" --notes "Windows x64 source preview. Extract the source ZIP and follow the setup instructions at https://github.com/arjeet18/Glide#install-build-and-test . Launch with --paused to keep the microphone off."
+          gh release create v0.8.0-preview Glide-Windows-Setup.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Glide v0.8.0-preview" --notes "Windows x64 source preview. Extract Glide-Windows-Setup.zip and open Setup-Glide.cmd for a local build with speech models. Windows 10/11 x64, 5 GB free. For manual installation follow the setup instructions at https://github.com/arjeet18/Glide#install-build-and-test . Launch with --paused to keep the microphone off."
